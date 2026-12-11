@@ -4,6 +4,7 @@ before_install:
   - sdk install java 21-tem
   - sdk use java 21-tem
   - sdk list java
+  - android update
 jdk:
   - openjdk21
 install: |
