@@ -5,11 +5,11 @@ before_install:
   - sdk use java 21-tem
   - sdk list java
   - android update
+  - android sdk install --beta ndk/31.0.16996043
 jdk:
   - openjdk21
 install: |
-  sdkmanager --install "ndk" --channel=1
-  sdkmanager --list --channel=1
+  android sdk list --beta
   ./gradlew --version
   # in case of errors add --stacktrace --debug
   ./gradlew publishReleasePublicationToMavenLocal
