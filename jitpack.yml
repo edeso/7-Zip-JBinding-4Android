@@ -7,7 +7,7 @@ before_install:
 jdk:
   - openjdk21
 install: |
-  sdkmanager --list
+  sdkmanager --list --channel=1
   ./gradlew --version
   # in case of errors add --stacktrace --debug
   ./gradlew publishReleasePublicationToMavenLocal
