@@ -1,15 +1,15 @@
-before_install:
+before_install: |
   # stick to java21 lts for now
   # upgrade to java25 lts breaks javadoc generation
-  - sdk install java 21-tem
-  - sdk use java 21-tem
-  - sdk list java
-  - android update
-  - android sdk install --beta ndk/31.0.16996043
+  sdk install java 21-tem
+  sdk use java 21-tem
+  sdk list java
+  android sdk update --beta
+  android sdk install --beta ndk/31.0.16996043
+  android sdk list --beta
 jdk:
   - openjdk21
 install: |
-  android sdk list --beta
   ./gradlew --version
   # in case of errors add --stacktrace --debug
   ./gradlew publishReleasePublicationToMavenLocal
